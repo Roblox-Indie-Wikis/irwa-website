@@ -5,8 +5,11 @@
  */
 
 class TOCWrapper {
-  constructor() {
+  constructor(options = {}) {
     this.headings = [];
+    this.excludedTitles = (options.excludedTitles || []).map((title) =>
+      title.trim().toLowerCase()
+    );
   }
 
   /**
@@ -31,10 +34,28 @@ class TOCWrapper {
 
     const allHeadings = contentEntry.querySelectorAll('h2, h3, h4, h5, h6');
     let foundFirstH2 = false;
+    let skipUntilLevel = null;
 
     for (let heading of allHeadings) {
+      const headingLevel = this.getHeadingLevel(heading);
+
+      // Skip everything nested under an excluded section heading
+      if (skipUntilLevel !== null) {
+        if (headingLevel > skipUntilLevel) {
+          continue;
+        }
+        skipUntilLevel = null;
+      }
+
       // Skip if wrapped in a div
       if (this.isHeadingWrappedInDiv(heading)) {
+        continue;
+      }
+
+      // Skip excluded section headings and their descendants
+      const headingTitle = heading.textContent.trim().toLowerCase();
+      if (this.excludedTitles.includes(headingTitle)) {
+        skipUntilLevel = headingLevel;
         continue;
       }
 
@@ -143,7 +164,7 @@ class TOCWrapper {
     toggleBtn.className = 'toc-toggle';
     toggleBtn.setAttribute('aria-label', 'Toggle table of contents');
     toggleBtn.setAttribute('aria-expanded', 'true');
-    toggleBtn.innerHTML = '<span class="toc-toggle-icon">✕</span>';
+    toggleBtn.innerHTML = '<span class="toc-toggle-icon"></span>';
     header.appendChild(toggleBtn);
 
     wrapper.appendChild(header);

@@ -180,13 +180,10 @@ jobs:
                   new_entry += f'  github: "{link}"\n'
 
           if staff_raw and staff_raw != "_No response_":
-              new_entry += "  team:\n"
+              representative = staff_raw.strip()
 
-              for staff in staff_raw.split(","):
-                  s_name = staff.strip()
-
-                  if s_name:
-                      new_entry += f'    - name: "{s_name}"\n'
+              if representative:
+                  new_entry += f'  representative: "{representative}"\n'
 
           with open("_data/members.yml", "a", encoding="utf-8") as f:
               f.write(new_entry)

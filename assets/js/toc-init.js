@@ -36,7 +36,13 @@ function initializeTOC() {
   }
 
   // Initialize TOC wrapper and sticky functionality
-  const tocWrapper = new TOCWrapper();
+  // The RobloxAPI docs page has many API sections with these generic
+  // subsection headings; they add noise rather than navigation.
+  const excludedTitles = body.classList.contains('page-robloxapi')
+    ? ['Example', 'Required Arguments', 'Optional Arguments']
+    : [];
+
+  const tocWrapper = new TOCWrapper({ excludedTitles });
   const toc = tocWrapper.init();
 
   if (toc && typeof TOCSticky !== 'undefined') {

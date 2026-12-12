@@ -12,7 +12,7 @@
     {% include footer.html %}
   </div>
   <script>
-    window.publiiThemeMenuConfig = {
+    window.themeMenuConfig = {
       mobileMenuMode: 'sidebar',
       animationSpeed: 300,
       submenuWidth: 'auto',
@@ -40,7 +40,7 @@
   {% endif %}
 
   <script>
-    function publiiDetectLoadedImages () {
+    function detectLoadedImages () {
       var images = document.querySelectorAll('img[loading]:not(.is-loaded)');
       for (var i = 0; i < images.length; i++) {
         if (images[i].complete) {
@@ -54,7 +54,7 @@
         }
       }
     }
-    publiiDetectLoadedImages();
+    detectLoadedImages();
   </script>
   <script src="{{ "/assets/plugins/pagePrefetching/quicklink.umd.js" | relative_url }}"></script>
   <script>

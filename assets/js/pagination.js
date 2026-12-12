@@ -1,47 +1,50 @@
 const panels = [...document.querySelectorAll('.panel')];
 const tabs = [...document.querySelectorAll('.tab')];
-let current = 0;
-let locked = false;
 
-function showPanel(next, updateHash = true) {
-    if (next === current || locked) return;
-    locked = true;
+if (tabs.length && panels.length) {
+    let current = Math.max(0, panels.findIndex(panel => panel.classList.contains('active')));
+    let locked = false;
 
-    const currentPanel = panels[current];
-    const nextPanel = panels[next];
+    function showPanel(next, updateHash = true) {
+        if (next === current || locked || !panels[next] || !tabs[next]) return;
+        locked = true;
 
-    tabs[current].classList.remove('active');
-    tabs[next].classList.add('active');
+        const currentPanel = panels[current];
+        const nextPanel = panels[next];
 
-    requestAnimationFrame(() => {
-        currentPanel.classList.remove('active');
-        nextPanel.classList.add('active');
+        tabs[current].classList.remove('active');
+        tabs[next].classList.add('active');
+
+        requestAnimationFrame(() => {
+            currentPanel.classList.remove('active');
+            nextPanel.classList.add('active');
+        });
+
+        if (updateHash) {
+            history.replaceState(null, '', '#' + tabs[next].dataset.tab);
+        }
+
+        setTimeout(() => {
+            current = next;
+            locked = false;
+        }, 460);
+    }
+
+    tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => showPanel(index));
     });
 
-    if (updateHash) {
-        history.replaceState(null, "", "#" + tabs[next].dataset.tab);
+    // Open the correct tab on page load
+    function openHashTab() {
+        const hash = location.hash.slice(1);
+        if (!hash) return;
+
+        const index = tabs.findIndex(tab => tab.dataset.tab === hash);
+        if (index !== -1) {
+            showPanel(index, false);
+        }
     }
 
-    setTimeout(() => {
-        current = next;
-        locked = false;
-    }, 460);
+    window.addEventListener('hashchange', openHashTab);
+    window.addEventListener('DOMContentLoaded', openHashTab);
 }
-
-tabs.forEach((tab, index) => {
-    tab.addEventListener("click", () => showPanel(index));
-});
-
-// Open the correct tab on page load
-function openHashTab() {
-    const hash = location.hash.slice(1);
-    if (!hash) return;
-
-    const index = tabs.findIndex(tab => tab.dataset.tab === hash);
-    if (index !== -1) {
-        showPanel(index, false);
-    }
-}
-
-window.addEventListener("hashchange", openHashTab);
-window.addEventListener("DOMContentLoaded", openHashTab);

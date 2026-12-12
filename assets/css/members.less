@@ -15,7 +15,7 @@
     justify-content: start;
     align-items: center;
     gap: 10px;
-    padding: 1.2rem;
+    padding: 1.25rem;
     text-decoration: none;
     flex: 1 1 150px;
     width: 100%!important;
@@ -57,6 +57,7 @@
 /* Modal Styles */
 .modal-overlay {
     .overlay-mixin();
+    background: oklch(from #000 l c h / 0.8);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -88,7 +89,9 @@
 }
 
 .modal-content {
-    background: oklch(from var(--neutral-base) l c h / 0.95);
+    background: rgb(12 12 12 / 90%);
+    border: var(--border);
+    backdrop-filter: unset;
     width: 90%;
     min-height: min(350px, 80svh);
     max-width: 900px;
@@ -98,10 +101,10 @@
     position: relative;
     border-radius: var(--border-radius);
     overflow: auto;
-    box-shadow: 0 20px 40px oklch(from #000 l c h / 0.3);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
     opacity: 0;
     transform: translateY(20px);
-    transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+    transition: transform 0.3s ease, opacity 0.3s ease;
 
     @media screen and (max-width: 800px) {
         min-height: min(350px, 90svh);
@@ -114,7 +117,7 @@
     top: 15px;
     right: 15px;
     background: var(--neutral-5);
-    border: none;
+    border: 1px solid rgba(255, 255, 255, 0.3);
     border-radius: 50%;
     width: 32px;
     height: 32px;
@@ -124,11 +127,12 @@
     cursor: pointer;
     z-index: 10;
     font-size: 20px;
-    color: var(--neutral-9);
-    transition: background 0.2s;
+    color: #fff;
+    transition: background 0.2s, border-color 0.2s;
 
     &:hover {
-        background: var(--neutral-2);
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(255, 255, 255, 0.5);
     }
 }
 
@@ -153,7 +157,7 @@
         background-position: center;
         filter: blur(40px) saturate(2);
         height: 100%;
-        opacity: 0.5;
+        opacity: 0.2;
         z-index: -1;
 
         @media screen and (max-width: 800px) {
@@ -198,15 +202,16 @@
     padding: 40px;
     display: flex;
     flex-direction: column;
+    gap: 20px;
 }
 
 /* Grid Layout for Modal Content */
 .modal-header-grid {
     display: grid;
     grid-template-columns: 1fr 200px;
-    grid-template-rows: auto auto auto;
+    grid-template-rows: 1fr auto;
     gap: 20px;
-    grid-template-areas: "desc meta";
+    grid-template-areas: "desc desc" "meta meta";
     flex: 1;
 }
 
@@ -232,15 +237,16 @@
 #modalDescription {
     margin: 0;
     grid-area: desc;
-    font-size: 0.95rem;
+    font-size: 1rem;
     line-height: 1.6;
 }
 
 .modal-meta-area {
     grid-area: meta;
     display: flex;
-    flex-direction: column;
-    gap: 15px;
+    flex-direction: row;
+    gap: 24px;
+    margin-bottom: .5rem;
 }
 
 .meta-item {
@@ -258,21 +264,15 @@
 }
 
 .meta-value {
-    font-size: 0.9rem;
+    font-size: 1rem;
     font-weight: var(--font-weight-normal);
+    color: #fff;
 }
 
 .team-list {
     display: flex;
     flex-wrap: wrap;
     gap: 5px;
-}
-
-.team-tag {
-    background: var(--neutral-3);
-    padding: 2px 8px;
-    border-radius: 4px;
-    font-size: 1rem;
 }
 
 .modal-footer-grid {
@@ -291,16 +291,25 @@
 .modal-socials {
     display: flex;
     gap: 15px;
+    padding: 0;
 
     & a {
         color: var(--neutral-6);
         text-decoration: none;
         display: flex;
         align-items: center;
+        border-radius: 99rem;
+        padding: .5rem;
+        transition: background 0.2s;
 
         & .social-icon {
             filter: var(--social-icon-filter, grayscale(1) brightness(0.5));
             transition: filter 0.2s, transform 0.2s;
+        }
+
+        &:hover,
+        &:focus-visible {
+            background: rgba(255, 255, 255, 0.08);
         }
 
         &:hover .social-icon {
@@ -309,11 +318,18 @@
     }
 }
 
+.meta-socials {
+    gap: 5px;
+    padding: 0;
+}
+
 .btn-site-link {
     .button-mixin(142.5);
     padding: 8px 16px!important;
-    font-size: 0.85rem!important;
+    font-size: 0.75rem!important;
     font-weight: bold;
+    flex-shrink: 0;
+    white-space: nowrap;
     transition: transform 0.2s;
 
     &:hover {

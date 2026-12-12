@@ -14,16 +14,19 @@
 }
 
 .button-mixin(@hue: var(--hue, 142.5)) {
-    background: linear-gradient(to bottom, oklch(0.6653 0.2227 @hue), oklch(0.4724 0.1604 @hue));
+    background: linear-gradient(to bottom, oklch(0.534 0.2227 @hue), oklch(0.26 0.1604 @hue));
+    background-origin: border-box;
     box-shadow: 0 8px 20px -3px oklch(from #000 l c h / 0.12);
-    border: 1px solid oklch(0.4724 0.1604 @hue);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    /* border: 1px solid oklch(0.4724 0.1604 @hue); */
+    border-radius: .5rem;
     color: #fff;
     cursor: pointer;
     display: inline-flex;
     justify-content: center;
     align-items: center;
     gap: 5px;
-    font: normal 600 0.8888888889rem var(--font-body);
+    font: normal 600 1rem var(--font-body);
     padding: 0.5rem 0.75rem;
     vertical-align: top;
     text-align: center;
@@ -38,7 +41,7 @@
 
     &:hover {
         color: #fff;
-        background: linear-gradient(to bottom, oklch(0.8198 0.2429 @hue), oklch(0.6172 0.2099 @hue));
+        background: linear-gradient(to bottom, oklch(0.5198 0.2429 @hue), oklch(0.6 0.2099 @hue));
         box-shadow: 0 12px 20px 0 oklch(from #000 l c h / 0.12);
         text-decoration: none;
     }
