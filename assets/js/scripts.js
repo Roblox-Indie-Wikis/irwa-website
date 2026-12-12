@@ -36,17 +36,7 @@
 		relatedContainerForOverlayMenuClass: 'is-visible'
 	};
 
-	var config = {};
-
-	Object.keys(defaultConfig).forEach(function (key) {
-		config[key] = defaultConfig[key];
-	});
-
-	if (typeof menuConfig === 'object') {
-		Object.keys(menuConfig).forEach(function (key) {
-			config[key] = menuConfig[key];
-		});
-	}
+	var config = Object.assign({}, defaultConfig, typeof menuConfig === 'object' ? menuConfig : {});
 
 	/**
 	 * Menu initializer
@@ -69,7 +59,7 @@
 		if (!config.isHoverMenu) {
 			initAriaAttributes();
 		}
-	};
+	}
 
 	/**
 	 * Function responsible for the submenu positions
@@ -488,242 +478,19 @@ window.sanitizeHTML = function (html) {
 	return doc.body.innerHTML;
 };
 
-// Share buttons pop-up
-(function () {
-	// share popup
-	const shareButton = document.querySelector('.js-content__share-button');
-	const sharePopup = document.querySelector('.js-content__share-popup');
-
-	if (shareButton && sharePopup) {
-		sharePopup.addEventListener('click', function (e) {
-			e.stopPropagation();
-		});
-
-		shareButton.addEventListener('click', function (e) {
-			e.preventDefault();
-			e.stopPropagation();
-			sharePopup.classList.toggle('is-visible');
-		});
-
-		document.body.addEventListener('click', function () {
-			sharePopup.classList.remove('is-visible');
-		});
-	}
-
-	// link selector and pop-up window size
-	const Config = {
-		Link: ".js-share",
-		Width: 500,
-		Height: 500
-	};
-
-	// add handler to links
-	const shareLinks = document.querySelectorAll(Config.Link);
-	shareLinks.forEach(link => {
-		link.addEventListener('click', PopupHandler);
-	});
-
-	// create popup
-	function PopupHandler(e) {
-		e.preventDefault();
-
-		const target = e.target.closest(Config.Link);
-		if (!target) return;
-
-		// hide share popup
-		if (sharePopup) {
-			sharePopup.classList.remove('is-visible');
-		}
-
-		// popup position
-		const px = Math.floor((window.innerWidth - Config.Width) / 2);
-		const py = Math.floor((window.innerHeight - Config.Height) / 2);
-
-		// open popup
-		const linkHref = target.href;
-		const popup = window.open(linkHref, "social", `
-			  width=${Config.Width},
-			  height=${Config.Height},
-			  left=${px},
-			  top=${py},
-			  location=0,
-			  menubar=0,
-			  toolbar=0,
-			  status=0,
-			  scrollbars=1,
-			  resizable=1
-		 `);
-
-		if (popup) {
-			popup.focus();
-		}
-	}
-})();
-
 // Back to top
-const backToTopButton = document.getElementById("backToTop");
+const backToTopButton = document.getElementById('backToTop');
 
 if (backToTopButton) {
 	window.addEventListener('scroll', () => {
-		if (document.body.scrollTop > 400 || document.documentElement.scrollTop > 400) {
-			backToTopButton.classList.add("is-visible");
-		} else {
-			backToTopButton.classList.remove("is-visible");
-		}
-	});
+		const scrolled = document.body.scrollTop > 400 || document.documentElement.scrollTop > 400;
+		backToTopButton.classList.toggle('is-visible', scrolled);
+	}, { passive: true });
 
 	backToTopButton.addEventListener('click', () => {
 		window.scrollTo({ top: 0, behavior: 'smooth' });
 	});
 }
-
-
-/**
- * Responsive embeds script
- */
-(function () {
-	let wrappers = document.querySelectorAll('.post__video, .post__iframe');
-
-	for (let i = 0; i < wrappers.length; i++) {
-		let embed = wrappers[i].querySelector('iframe, embed, video, object');
-
-		if (!embed) {
-			continue;
-		}
-
-		if (embed.getAttribute('data-responsive') === 'false') {
-			continue;
-		}
-
-		let w = embed.getAttribute('width');
-		let h = embed.getAttribute('height');
-		let ratio = false;
-
-		if (!w || !h) {
-			continue;
-		}
-
-		if (w.indexOf('%') > -1 && h.indexOf('%') > -1) { // percentage mode
-			w = parseFloat(w.replace('%', ''));
-			h = parseFloat(h.replace('%', ''));
-			ratio = h / w;
-		} else if (w.indexOf('%') === -1 && h.indexOf('%') === -1) { // pixels mode
-			w = parseInt(w, 10);
-			h = parseInt(h, 10);
-			ratio = h / w;
-		}
-
-		if (ratio !== false) {
-			let ratioValue = (ratio * 100) + '%';
-			wrappers[i].setAttribute('style', '--embed-aspect-ratio:' + ratioValue);
-		}
-	}
-})();
-
-/**
- * Layout switcher
- */
-(function () {
-	let layoutButtons = document.querySelectorAll('.switchers__item');
-	let contentWrapper = document.querySelector('.l-grid');
-	let articles;
-
-	if (contentWrapper) {
-		articles = contentWrapper.querySelectorAll('.c-card');
-	}
-
-	if (!contentWrapper || !layoutButtons.length || (articles && !articles.length)) {
-		return;
-	}
-
-	let gridBtn = layoutButtons[0];
-	let rowsBtn = layoutButtons[1];
-
-	gridBtn.addEventListener('click', e => {
-		e.preventDefault();
-		let isActive = gridBtn.classList.contains('is-active');
-
-		if (!isActive) {
-			setGridLayout();
-		}
-	});
-
-	rowsBtn.addEventListener('click', e => {
-		e.preventDefault();
-		let isActive = rowsBtn.classList.contains('is-active');
-
-		if (!isActive) {
-			setRowsLayout();
-		}
-	});
-
-	function setGridLayout() {
-		gridBtn.classList.add('is-active');
-		rowsBtn.classList.remove('is-active');
-		contentWrapper.classList.remove('l-grid--1');
-		articles = contentWrapper.querySelectorAll('.c-card');
-
-		for (let i = 0; i < articles.length; i++) {
-			articles[i].classList.remove('c-card--rows');
-		}
-
-		localStorage.setItem('persona-theme-selected-layout', 'grid');
-		resetIsotopeLayout();
-	}
-
-	function setRowsLayout() {
-		gridBtn.classList.remove('is-active');
-		rowsBtn.classList.add('is-active');
-		contentWrapper.classList.add('l-grid--1');
-		articles = contentWrapper.querySelectorAll('.c-card');
-
-		for (let i = 0; i < articles.length; i++) {
-			articles[i].classList.add('c-card--rows');
-		}
-
-		localStorage.setItem('persona-theme-selected-layout', 'rows');
-		resetIsotopeLayout();
-	}
-
-	function resetIsotopeLayout() {
-		if (window.personaThemeIsotopeInstance) {
-			if (document.querySelector('.filter__item.is-active')) {
-				window.personaThemeIsotopeInstance.arrange({
-					filter: document.querySelector('.filter__item.is-active').getAttribute('data-filter')
-				});
-			} else {
-				window.personaThemeIsotopeInstance.arrange();
-			}
-		}
-	}
-
-	window.addEventListener("DOMContentLoaded", function () {
-		setTimeout(() => {
-			if (localStorage.getItem('persona-theme-selected-layout')) {
-				let savedLayout = localStorage.getItem('persona-theme-selected-layout');
-
-				if (savedLayout === 'grid') {
-					setGridLayout();
-				}
-
-				if (savedLayout === 'rows') {
-					setRowsLayout();
-				}
-			}
-		}, 0);
-	}, false);
-})();
-
-(function () {
-	// Helper function to get the current logo URL for a member element
-	const getCurrentLogo = (element) => {
-		// Returns the logoWhite attribute directly
-		return element.dataset.logo;
-	};
-
-	// Make it globally available for the modal
-	window.getCurrentLogo = getCurrentLogo;
-})();
 
 (function () {
 	const header = document.querySelector('.site-header');
@@ -840,8 +607,6 @@ function confettiFromPageSide() {
 		origin: { x: 1 },
 	});
 }
-
-window.confettiFromPageSide = confettiFromPageSide;
 
 document.addEventListener('DOMContentLoaded', () => {
     if (document.body.classList.contains('page-onboarding')) {

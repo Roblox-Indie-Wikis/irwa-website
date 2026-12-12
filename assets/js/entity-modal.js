@@ -14,8 +14,11 @@ function openEntityModal(element) {
         return;
     }
 
-    window.lastFocusedEntityButton = element;
     const modal = document.getElementById('entityModal');
+    if (!modal) return;
+
+    const wasActive = modal.classList.contains('active');
+    window.lastFocusedEntityButton = element;
     const modalContent = modal.querySelector('.modal-content');
     const name = document.getElementById('modalName');
     const desc = document.getElementById('modalDescription');
@@ -27,7 +30,6 @@ function openEntityModal(element) {
     const modalMeta = document.getElementById('modalMetaArea');
     const link = document.getElementById('modalSiteLink');
     const socials = document.getElementById('modalSocials');
-    const entityType = element.getAttribute('data-entity-type') || 'member';
 
     const baseUrl = document.documentElement.getAttribute('data-baseurl') || '/';
     const iconsBase = baseUrl.replace(/\/$/, '') + '/assets/svg/';
@@ -35,12 +37,17 @@ function openEntityModal(element) {
     name.textContent = entity.name || 'Unknown';
     desc.innerHTML = window.sanitizeHTML(entity.description || 'No description available.');
 
-    logo.hidden = true;
-    logo.onload = () => logo.hidden = false;
-    logo.src = window.getCurrentLogo(element);
+    const logoUrl = element.dataset.logo || '';
     logo.alt = `${entity.name || 'Entity'} logo`;
+    logo.hidden = true;
+    logo.onload = () => { logo.hidden = false; };
 
-    const logoUrl = window.getCurrentLogo(element);
+    if (logoUrl) {
+        logo.src = logoUrl;
+    } else {
+        logo.removeAttribute('src');
+    }
+
     const modalLeft = modal.querySelector('.modal-left');
     if (logoUrl) {
         const safeLogoUrl = logoUrl.replace(/["\\]/g, '\\$&');
@@ -50,7 +57,7 @@ function openEntityModal(element) {
     }
 
     const hasJoined = Boolean(entity.joined);
-    const hasTeam = Boolean(entity.team && entity.team.length);
+    const hasTeam = Boolean(entity.representative);
 
     if (hasJoined) {
         joinedItem.style.display = '';
@@ -62,18 +69,7 @@ function openEntityModal(element) {
 
     if (hasTeam) {
         teamItem.style.display = '';
-        team.textContent = '';
-        entity.team.forEach(t => {
-            const container = document.createElement('div');
-            container.className = 'team-member';
-
-            const span = document.createElement('span');
-            span.className = 'team-tag';
-            span.textContent = t.name;
-            container.appendChild(span);
-
-            team.appendChild(container);
-        });
+        team.textContent = entity.representative;
     } else {
         teamItem.style.display = 'none';
         team.textContent = '';
@@ -124,16 +120,27 @@ function openEntityModal(element) {
     const addSocial = (href, type) => {
         const url = getSafeUrl(href);
         if (!url) return;
+        const typeKey = type.toLowerCase();
+        const socialLabels = {
+            game: 'Roblox Game',
+            discord: 'Discord Server',
+            twitter: 'X / Twitter',
+            kofi: 'Ko-fi',
+            github: 'GitHub'
+        };
+        const label = socialLabels[typeKey] || type;
         const a = document.createElement('a');
         a.href = url.toString();
         a.target = '_blank';
         a.rel = 'noopener noreferrer';
-        a.setAttribute('aria-label', type);
+        a.setAttribute('aria-label', label);
+        a.title = label;
 
         const img = document.createElement('img');
-        const iconName = type.toLowerCase() === 'game' ? 'roblox' : type.toLowerCase();
+        const iconName = typeKey === 'game' ? 'roblox' : typeKey;
         img.src = `${iconsBase}${iconName}.svg`;
-        img.alt = type;
+        img.alt = '';
+        img.ariaHidden = 'true';
         img.className = 'social-icon';
         img.width = 24;
         img.height = 24;
@@ -157,7 +164,9 @@ function openEntityModal(element) {
 
     modal.classList.add('active');
     modalContent.focus();
-    document.addEventListener('keydown', trapEntityModalFocus);
+    if (!wasActive) {
+        document.addEventListener('keydown', trapEntityModalFocus);
+    }
 }
 
 function closeEntityModal() {
@@ -183,12 +192,30 @@ function closeEntityModal() {
     setTimeout(cleanup, 400);
 }
 
+function cycleEntityModal(direction) {
+    const triggers = Array.from(document.querySelectorAll('.members-grid .member-box[data-entity]'));
+    if (triggers.length < 2) return;
+
+    const currentIndex = triggers.indexOf(window.lastFocusedEntityButton);
+    const startingIndex = currentIndex === -1 ? 0 : currentIndex;
+    const nextIndex = (startingIndex + direction + triggers.length) % triggers.length;
+
+    openEntityModal(triggers[nextIndex]);
+}
+
 function trapEntityModalFocus(e) {
     const modal = document.getElementById('entityModal');
     if (!modal.classList.contains('active')) return;
 
     if (e.key === 'Escape') {
+        e.preventDefault();
         closeEntityModal();
+        return;
+    }
+
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        cycleEntityModal(e.key === 'ArrowRight' ? 1 : -1);
         return;
     }
 
@@ -215,3 +242,4 @@ function trapEntityModalFocus(e) {
 
 window.openEntityModal = openEntityModal;
 window.closeEntityModal = closeEntityModal;
+window.cycleEntityModal = cycleEntityModal;

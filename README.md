@@ -29,7 +29,5 @@ If you wish to add it yourself, please open a pull request doing the following:
   game_link: 
   discord: 
   joined: "January 2030"
-  team:
-    - name: A
-    - name: B
+  representative: A
 ```

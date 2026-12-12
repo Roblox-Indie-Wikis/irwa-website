@@ -123,8 +123,7 @@ class OverflowElement {
 			window: this.window,
 			element: this.element,
 			content: this.content,
-			wrapper: this.wrapper,
-			stickyHeader: null
+			wrapper: this.wrapper
 		} );
 
 		this.resizeObserver = new this.ResizeObserver( () => {
@@ -173,8 +172,13 @@ function initializeOverflow( {
 		}
 
 		new OverflowElement( {
-			document, window, IntersectionObserver, ResizeObserver,
-			element: el, isPointerDevice, config
+			document,
+			window,
+			IntersectionObserver: window.IntersectionObserver,
+			ResizeObserver: window.ResizeObserver,
+			element: el,
+			isPointerDevice,
+			config
 		} ).init();
 	} );
 }

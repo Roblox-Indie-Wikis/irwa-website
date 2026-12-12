@@ -39,46 +39,43 @@ body_class: home-template
 
 <h1 class="align-center">Working with <a href="{{ "/members" | relative_url }}">teams</a> from</h1>
 <p> </p>
+{% capture member_pills %}
+    {% for member in site.data.members %}
+    <div class="logo-slide">
+      <a href="{{ member.link }}?utm_source=irwa-website" target="_blank" rel="noopener">
+        <span class="logo-slide-avatar">
+          <img loading="lazy" src="{{ member.logo | relative_url }}" alt="" width="40" height="40"
+            class="carousel-logo" data-logo="{{ member.logo | relative_url }}">
+        </span>
+        <span class="logo-slide-name">{{ member.name }}</span>
+      </a>
+    </div>
+    {% endfor %}
+    {% for member in site.data.members %}
+    <div class="logo-slide">
+      <a href="{{ member.link }}?utm_source=irwa-website" target="_blank" rel="noopener">
+        <span class="logo-slide-avatar">
+          <img loading="lazy" src="{{ member.logo | relative_url }}" alt="" width="40" height="40"
+            class="carousel-logo" data-logo="{{ member.logo | relative_url }}">
+        </span>
+        <span class="logo-slide-name">{{ member.name }}</span>
+      </a>
+    </div>
+    {% endfor %}
+{% endcapture %}
 <div class="logo-carousel">
-  <div class="logo-track align-center">
-    {% for member in site.data.members %}
-    <div class="logo-slide" data-wiki-name="{{ member.name }}">
-      <a href="{{ member.link }}?utm_source=irwa-website" target="_blank" rel="noopener">
-        <figure class="align-center">
-          <img loading="lazy" src="{{ member.logo | relative_url }}" alt="{{ member.name }} Logo" width="100"
-            height="100" class="carousel-logo" data-logo="{{ member.logo | relative_url }}">
-        </figure>
-        <div class="irwa-member-hover">
-          <div>
-            {{ member.name }} <img src="{{ "/assets/icons/north_east.svg" | relative_url }}" height="20" aria-hidden="true"
-              class="img-invert material-symbols">
-          </div>
-        </div>
-      </a>
-    </div>
-    {% endfor %}
-    {% for member in site.data.members %}
-    <div class="logo-slide" data-wiki-name="{{ member.name }}">
-      <a href="{{ member.link }}?utm_source=irwa-website" target="_blank" rel="noopener">
-        <figure class="align-center">
-          <img loading="lazy" src="{{ member.logo | relative_url }}" alt="{{ member.name }} Logo" width="100"
-            height="100" class="carousel-logo" data-logo="{{ member.logo | relative_url }}">
-        </figure>
-        <div class="irwa-member-hover">
-          <div>
-            {{ member.name }} <img src="{{ "/assets/icons/north_east.svg" | relative_url }}" height="20" aria-hidden="true"
-              class="img-invert material-symbols">
-          </div>
-        </div>
-      </a>
-    </div>
-    {% endfor %}
-  </div>
+  <div class="logo-track align-center">{{ member_pills }}</div>
+</div>
+<div class="logo-carousel" data-offset="0.5" data-direction="right">
+  <div class="logo-track align-center">{{ member_pills }}</div>
+</div>
+<div class="logo-carousel logo-carousel--mobile" data-offset="0.25">
+  <div class="logo-track align-center">{{ member_pills }}</div>
 </div>
 
 <div class="landing-project-showcase">
   <div>
-    <h1><i>Promoting and supporting</i> the future of independent wikis</h1>
+    <h1>Promoting and supporting the future of independent wikis</h1>
     <p>Our aim is to support wikis in achieving the freedom to govern themselves and make their own
     choices without the interference of external influences.</p>
   </div>
@@ -95,14 +92,14 @@ body_class: home-template
       width="450">
   </div>
   <div>
-    <h1>Regardless of size, <i>everyone's</i> welcome</h1>
+    <h1>Regardless of size, everyone's welcome</h1>
     <p>Whatever your size or traffic, we have tools and support that can help your wiki thrive.</p>
   </div>
 </div>
 
 <div class="landing-project-showcase">
   <div>
-    <h1>Building <a href="{{ "/projects" | relative_url }}">projects</a> for the <i>public good</i></h1>
+    <h1>Building <a href="{{ "/projects" | relative_url }}">projects</a> for the public good</h1>
     <p>We work on Roblox-oriented wiki tools to help you build a better, more informative wiki for your community.</p>
   </div>
   <div>
@@ -113,85 +110,158 @@ body_class: home-template
 
 <script>
   (() => {
-    const carousel = document.querySelector('.logo-carousel');
-    const track = carousel?.querySelector('.logo-track');
+    const speed = 150 / 4000;
+    const accentCache = new Map();
 
-    if (!carousel || !track) return;
+    const sampleAccent = (img) => {
+      const size = 48;
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
 
-    const memberCount = Number(getComputedStyle(document.body).getPropertyValue('--member-count'));
-    const speed = 150 / 2000;
-    let position = 0;
-    let loopDistance = 0;
-    let lastTime = performance.now();
-    let isDragging = false;
-    let startX = 0;
-    let startPosition = 0;
-    let moved = false;
-    let suppressClick = false;
+      if (!ctx) return null;
 
-    const updateDimensions = () => {
-      loopDistance = parseFloat(getComputedStyle(track).width) || (150 * memberCount);
-    };
-
-    const render = () => {
-      track.style.transform = `translate3d(${position}px, 0, 0)`;
-    };
-
-    const animate = (time) => {
-      const elapsed = Math.min(time - lastTime, 50);
-      lastTime = time;
-
-      if (!isDragging && loopDistance) {
-        position -= speed * elapsed;
-        if (position <= -loopDistance) position += loopDistance;
-        render();
+      try {
+        ctx.drawImage(img, 0, 0, size, size);
+      } catch (error) {
+        return null;
       }
 
-      requestAnimationFrame(animate);
+      let data;
+      try {
+        data = ctx.getImageData(0, 0, size, size).data;
+      } catch (error) {
+        return null;
+      }
+
+      const buckets = Array.from({ length: 12 }, () => [0, 0, 0, 0]);
+      const average = [0, 0, 0, 0];
+
+      for (let i = 0; i < data.length; i += 4) {
+        const alpha = data[i + 3] / 255;
+        if (alpha < 0.5) continue;
+
+        const r = data[i];
+        const g = data[i + 1];
+        const b = data[i + 2];
+        const max = Math.max(r, g, b);
+        const min = Math.min(r, g, b);
+        const lightness = (max + min) / 510;
+        const saturation = max === min ? 0 : (max - min) / (255 - Math.abs(max + min - 255));
+
+        average[0] += alpha;
+        average[1] += r * alpha;
+        average[2] += g * alpha;
+        average[3] += b * alpha;
+
+        if (saturation < 0.2 || lightness < 0.12 || lightness > 0.92) continue;
+
+        let hue;
+        if (max === r) hue = ((g - b) / (max - min)) % 6;
+        else if (max === g) hue = (b - r) / (max - min) + 2;
+        else hue = (r - g) / (max - min) + 4;
+        hue = (hue * 60 + 360) % 360;
+
+        const bucket = buckets[Math.floor(hue / 30) % 12];
+        const weight = saturation * alpha;
+        bucket[0] += weight;
+        bucket[1] += r * weight;
+        bucket[2] += g * weight;
+        bucket[3] += b * weight;
+      }
+
+      let best = buckets[0];
+      for (const bucket of buckets) {
+        if (bucket[0] > best[0]) best = bucket;
+      }
+
+      const channel = (index) => {
+        const value = best[0] ? best[index] / best[0] : average[index] / (average[0] || 1);
+        return Math.round(value).toString(16).padStart(2, '0');
+      };
+
+      return `#${channel(1)}${channel(2)}${channel(3)}`;
     };
 
-    updateDimensions();
-    window.addEventListener('resize', updateDimensions);
+    const applyAccent = (img) => {
+      const pill = img.closest('.logo-slide a');
+      const src = img.currentSrc || img.src;
 
-    carousel.addEventListener('pointerdown', (event) => {
-      if (event.pointerType === 'mouse' && event.button !== 0) return;
+      if (!pill || !src) return;
 
-      startX = event.clientX;
-      startPosition = position;
-      moved = false;
-      isDragging = true;
-      track.classList.add('is-dragging');
-      carousel.setPointerCapture(event.pointerId);
+      if (!accentCache.has(src)) accentCache.set(src, sampleAccent(img));
+
+      const accent = accentCache.get(src);
+      if (accent) pill.style.setProperty('--brand-glow', accent);
+    };
+
+    document.querySelectorAll('.logo-slide .carousel-logo').forEach((img) => {
+      if (img.complete && img.naturalWidth) {
+        applyAccent(img);
+      } else {
+        img.addEventListener('load', () => applyAccent(img), { once: true });
+      }
     });
 
-    carousel.addEventListener('pointermove', (event) => {
-      if (!carousel.hasPointerCapture(event.pointerId)) return;
+    document.querySelectorAll('.logo-carousel').forEach((carousel) => {
+      const track = carousel.querySelector('.logo-track');
 
-      const distance = event.clientX - startX;
-      if (Math.abs(distance) > 5) moved = true;
-      position = Math.max(-loopDistance, Math.min(0, startPosition + distance));
+      if (!track) return;
+
+      const offset = Math.min(Math.max(parseFloat(carousel.dataset.offset) || 0, 0), 1);
+      const direction = carousel.dataset.direction === 'right' ? 1 : -1;
+      let position = null;
+      let loopDistance = 0;
+      let lastTime = performance.now();
+      let isHovered = false;
+
+      const updateDimensions = () => {
+        const slides = track.querySelectorAll('.logo-slide');
+        const half = slides.length / 2;
+        loopDistance = half ? slides[half].offsetLeft - slides[0].offsetLeft : track.scrollWidth;
+
+        if (!loopDistance) return;
+
+        if (position === null) {
+          position = -loopDistance * offset;
+        } else {
+          position = ((position % loopDistance) + loopDistance) % loopDistance - loopDistance;
+        }
+      };
+
+      const render = () => {
+        track.style.transform = `translate3d(${position}px, 0, 0)`;
+      };
+
+      const animate = (time) => {
+        const elapsed = Math.min(time - lastTime, 50);
+        lastTime = time;
+
+        if (!isHovered && loopDistance) {
+          position += speed * elapsed * direction;
+          if (direction < 0 && position <= -loopDistance) position += loopDistance;
+          if (direction > 0 && position >= 0) position -= loopDistance;
+          render();
+        }
+
+        requestAnimationFrame(animate);
+      };
+
+      updateDimensions();
+      window.addEventListener('resize', updateDimensions);
+
+      carousel.addEventListener('pointerover', (event) => {
+        if (event.relatedTarget && carousel.contains(event.relatedTarget)) return;
+        isHovered = true;
+      });
+      carousel.addEventListener('pointerout', (event) => {
+        if (event.relatedTarget && carousel.contains(event.relatedTarget)) return;
+        isHovered = false;
+      });
+
       render();
+      requestAnimationFrame(animate);
     });
-
-    const finishDrag = (event) => {
-      if (!carousel.hasPointerCapture(event.pointerId)) return;
-
-      if (moved) suppressClick = true;
-      isDragging = false;
-      track.classList.remove('is-dragging');
-      carousel.releasePointerCapture(event.pointerId);
-    };
-
-    carousel.addEventListener('pointerup', finishDrag);
-    carousel.addEventListener('pointercancel', finishDrag);
-    carousel.addEventListener('click', (event) => {
-      if (!suppressClick) return;
-      event.preventDefault();
-      event.stopPropagation();
-      suppressClick = false;
-    }, true);
-
-    render();
-    requestAnimationFrame(animate);
   })();
 </script>

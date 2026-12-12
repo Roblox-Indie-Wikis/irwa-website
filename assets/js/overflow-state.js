@@ -3,7 +3,7 @@
  * Tracks element dimensions and scroll position, toggling left/right overflow
  * indicator classes.
  */
-function createOverflowState( { window, element, content, wrapper, stickyHeader } ) {
+function createOverflowState( { window, element, content, wrapper } ) {
 	let elementWidth = 0;
 	let contentScrollLeft = 0;
 	let contentWidth = 0;
@@ -56,11 +56,8 @@ function createOverflowState( { window, element, content, wrapper, stickyHeader 
 				[ isLeftOverflowing, 'overflow--left' ],
 				[ isRightOverflowing, 'overflow--right' ]
 			] );
-			if ( stickyHeader ) {
-				stickyHeader.style.setProperty( '--overflow-scroll-x', contentScrollLeft + 'px' );
-			}
 		} );
 	}
 
-	return { updateState, hasOverflowed };
+	return { updateState };
 }

@@ -5,8 +5,7 @@
   game_link: https://www.roblox.com/games/16732694052/Fisch-FISCHFEST
   discord: https://discord.gg/fischwiki
   joined: "March 2025"
-  team:
-    - name: Buildaroo
+  representative: Buildaroo
 
 - name: Guts & Blackpowder Wiki
   link: https://gbp.miraheze.org
@@ -15,8 +14,7 @@
   game_link: https://www.roblox.com/games/12334109280/Guts-Blackpowder
   twitter: https://x.com/gutsblackpowder
   joined: "February 2025"
-  team:
-    - name: Einc
+  representative: Einc
 
 - name: Untitled Tag Game Wiki
   link: https://tagging.wiki
@@ -27,8 +25,7 @@
   discord: https://discord.gg/vXZ54WR7fp
   github: https://github.com/utgwiki
   joined: "February 2025"
-  team:
-    - name: stack
+  representative: stack
 
 - name: Dovedale Railway Wiki
   link: https://dovedale.wiki
@@ -39,8 +36,7 @@
   kofi: https://ko-fi.com/dovedale
   github: https://github.com/dovedalewiki
   joined: "March 2025"
-  team:
-    - name: Dgox
+  representative: Dgox
 
 - name: Hybrid Cafe Wiki
   link: https://cafe.miraheze.org
@@ -51,8 +47,7 @@
   twitter: https://x.com/arenawiki
   github: https://github.com/ArenaWiki
   joined: "February 2025"
-  team:
-    - name: enews
+  representative: enews
 
 - name: Something Evil Will Happen Wiki
   link: https://sewh.miraheze.org
@@ -62,8 +57,7 @@
   discord: https://discord.com/invite/HbGJazBq9u
   twitter: https://x.com/sewhwiki
   joined: "August 2025"
-  team:
-    - name: Progeest
+  representative: Progeest
 
 - name: Restaurant Tycoon 3 Wiki
   link: https://rt3.ugwiki.org
@@ -71,8 +65,7 @@
   description: "The officially-endorsed <b><i>Restaurant Tycoon 3</i></b> Wiki, an expansive wiki covering every corner of Ultraw's latest restaurant sandbox!"
   discord: https://discord.gg/42sSnpjV38
   joined: "October 2025"
-  team:
-    - name: Orix
+  representative: Orix
 
 - name: 3D Planets Simulator Wiki
   link: https://3ps.miraheze.org
@@ -80,8 +73,7 @@
   description: "The official database for <b><i>3D Planets Simulator</i></b>, A space-themed colonization and industry game based on Roblox. Join now and explore the Blue Galaxy!"
   discord: https://discord.gg/BetFzeDmcH
   joined: "November 2025"
-  team:
-    - name: ProToGo
+  representative: ProToGo
 
 - name: PHIGHTING! Wiki
   link: https://phighting.wiki
@@ -90,16 +82,14 @@
   game_link: https://www.roblox.com/games/7138009149/PHIGHTING-ALPHA
   discord: https://discord.gg/boggio
   joined: "September 2025"
-  team:
-    - name: NINJISY
+  representative: NINJISY
 
 - name: Roblox D-DAY Wiki
   link: https://robloxdday.miraheze.org
   logo: "/assets/wiki-logos/D-DAY.png"
   description: "This officially-recognized wiki is dedicated to the Roblox game <b><i>D-DAY</i></b>, providing the most accurate information possible to its fans."
   joined: "December 2025"
-  team:
-    - name: poopy kibble
+  representative: poopy kibble
 
 - name: Anime Vanguards Wiki
   link: https://wiki.vanguards.gg
@@ -108,8 +98,7 @@
   game_link: https://www.roblox.com/games/16146832113/Anime-Vanguards
   discord: https://discord.gg/animevanguards
   joined: "March 2026"
-  team:
-    - name: Salticidae44
+  representative: Salticidae44
 
 - name: PARKOUR Reborn Wiki
   link: https://parkourreborn.wiki
@@ -118,8 +107,7 @@
   game_link: https://www.roblox.com/games/11639495622/PARKOUR-Reborn
   discord: https://discord.gg/eU8F9AUuSW
   joined: "April 2026"
-  team:
-    - name: lightning
+  representative: lightning
 
 - name: Ultimate Mining Tycoon Wiki
   link: https://umt.miraheze.org
@@ -128,8 +116,7 @@
   joined: "April 2026"
   game_link: "https://www.roblox.com/games/18680867089/Ultimate-Mining-Tycoon"
   discord: "https://discord.gg/nyyRcqx4NH"
-  team:
-    - name: "Sardi"
+  representative: "Sardi"
 
 - name: The Depth Spelunking Wiki
   link: https://depthspelunking.miraheze.org
@@ -138,8 +125,7 @@
   joined: "April 2026"
   game_link: "https://www.roblox.com/games/8253643436/Depth-Spelunking"
   discord: "https://discord.gg/foxxive"
-  team:
-    - name: "RolledOut34"
+  representative: "RolledOut34"
 
 - name: "Item Asylum Wiki"
   link: "https://itemasylum.wiki"
@@ -148,8 +134,7 @@
   joined: "July 2026"
   game_link: "https://www.roblox.com/games/5670218884/item-asylum"
   discord: "https://discord.com/invite/7QR3JCNZpx"
-  team:
-     - name: "PrabhasXD"
+  representative: "PrabhasXD"
 
 - name: "Bots & Muskets Wiki"
   link: "https://botsandmuskets.miraheze.org/wiki/Bots_%26_Muskets_Wiki"
@@ -157,8 +142,7 @@
   description: "The Bots & Muskets Wiki, your source for everything related to the game series Bots & Muskets. We are a collaborative effort that anyone is welcome to contribute to."
   joined: "July 2026"
   discord: "https://discord.com/invite/dtjXQuEw3c"
-  team:
-     - name: "rando"
+  representative: "rando"
 
 - name: "Oaklands Wiki"
   link: "https://oaklandsrblxwiki.miraheze.org"
@@ -167,8 +151,7 @@
   joined: "September 2026"
   game_link: "https://roblox.com/games/9938675423/"
   discord: "https://discord.gg/9ZF5YzVpDT"
-  team:
-    - name: "piw-piw"
+  representative: "piw-piw"
 
 - name: "DOORS Wiki"
   link: "https://doorsgame.wiki"
@@ -179,5 +162,4 @@
   discord: "https://discord.gg/k4uPDtbHZV"
   twitter: "https://twitter.com/doorswiki"
   github: "https://github.com/doorswiki"
-  team:
-    - name: "Aeywoo"
+  representative: "Aeywoo"
